@@ -19,7 +19,7 @@ Other than these are supporting elements.
 ### Dashboard
 This is the main initial process on bookeeping:
 
-![dashboard design](/images/dashboard.jpg "Current Dashboard Design")
+<img src="images/dashboard.jpg" alt="Dashboard design" />
 
 ## Components
 Components are views that does not have their own URL. They need page to display them but it gives the desiner to program how they should be displayed.
