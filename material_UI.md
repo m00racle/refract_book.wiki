@@ -23,3 +23,18 @@ This is the main initial process on bookeeping:
 
 ## Components
 Components are views that does not have their own URL. They need page to display them but it gives the desiner to program how they should be displayed.
+
+### Navigation Bar
+This is loose definition some will call it App bar or something like that. 
+
+<img src="images/navbar.jpg" alt="NavBar design" />
+
+This is the current navigation bar at the moment. Keep it simple for the MVP and base functionalities. 
+The main feature here is to show whether the user is signed in and provides the means to sign out.
+
+### Book Card
+This is the Grid items to divide to different book registered to the current user.
+
+<img src="images/grid%20Book%20Card.jpg" alt="Book Card Design"/>
+
+At the moment the Book Card is used to represent the books owned by the user. This will be used also later on to make add button?
