@@ -1,4 +1,4 @@
-# CASE: Material UI FormControl component can't use helperText prop
+## CASE: Material UI FormControl component can't use helperText prop
 The premise of this case is inside the `component/DialogAddBook.js` file.
 
 ## Brief Problem
