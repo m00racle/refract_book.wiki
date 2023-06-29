@@ -1,4 +1,3 @@
-# Component: DialogAddBook
 
 This component represents a dialog for adding a new book. It utilizes various Material-UI components such as `Button`, `TextField`, `Dialog`, `FormControl`, `Switch`, `Select`, etc.
 
