@@ -71,3 +71,38 @@ const SelectWithHelperText = () => (
 ```
 
 Both of these approaches allow you to display helper text or error messages alongside the `Select` component within the `FormControl`. Choose the approach that best fits your desired layout and style.
+
+## Solution (Closed)
+I chooose the option where the Error message is located betweenthe </Select> amd </FormControl> tags.
+
+```jsx
+ <FormControl 
+                        fullWidth
+                        error={formError && !companyTypes.includes(selectedCompanyType)}
+                        // WARNING: this form control can't have helperText so I omit it
+                        sx={{marginY: "0.5em"}}
+                    >
+                        <InputLabel id="select-company-type-label">Pilih Tipe Perusahaan:</InputLabel>
+                        <Select
+                            labelId="select-company-type-label"
+                            id='company-type-selected'
+                            value={selectedCompanyType}
+                            onChange={handleCompanyTypeChange}
+                        >
+                            {companyTypes.map((companyType, index) => (
+                                <MenuItem key={index} value={companyType}>
+                                    {companyType}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                        {formError && !companyTypes.includes(selectedCompanyType) && (
+                            <Typography variant="caption" color="error">
+                                Pilih salah satu tipe perusahaan
+                            </Typography>
+                        )}
+                    </FormControl>
+```
+I think this is the most appropriate solution since it still denotes that the error message is part of the Select form control.
+
+This solution is already tested for both submit and cancel button clicks. Also for scenario where the user cloe the dialog box.
+Note that all tests done manually during the proving ground for this solution.
