@@ -1,5 +1,3 @@
-# Component: AddBooks.js
-
 This component renders a paper card with an "Add a Book" title and a button to open a dialog for adding a new book. It utilizes the `useState` hook to manage the visibility of the add book dialog. 
 
 ## Full Code:
