@@ -95,3 +95,34 @@ MyApp.propTypes = {
 ```
 
 By implementing the above changes, you can integrate localization into your Next.js app. The `CustomThemeProvider` component listens to route changes and updates the selected locale accordingly. The `ThemeProvider` applies the theme with the selected locale to the app components.
+
+## Use the Localization for Indonesian
+To display a number in currency format using the Indonesian (id-ID) localization, you can follow these steps in your `index.js` file:
+
+1. Import the necessary components and functions for localization:
+```jsx
+import { useLocalization } from '@mui/lab/LocalizationProvider';
+import { formatNumber } from '@mui/lab/numberFormats';
+```
+
+2. Within your component, access the `localization` object using the `useLocalization` hook:
+```jsx
+const { formatNumber } = useLocalization();
+```
+
+3. Format the number using the `formatNumber` function with the appropriate options:
+```jsx
+const number = 1234567.89;
+const formattedNumber = formatNumber(number, { notation: 'compact', compactDisplay: 'short' });
+```
+
+4. Display the formatted number in the desired location:
+```jsx
+<div>{formattedNumber}</div>
+```
+
+The `formatNumber` function takes a number and an options object as arguments. In this example, we use the `notation` option set to `'compact'` and the `compactDisplay` option set to `'short'`. You can adjust these options according to your specific requirements.
+
+Make sure to wrap your component or the relevant part of your component tree with the `LocalizationProvider` component in your `pages/_app.js` file to enable localization features.
+
+Note: The `@mui/lab` package provides localization utilities, including number formatting. Make sure to install this package and its dependencies to use the provided localization features.
