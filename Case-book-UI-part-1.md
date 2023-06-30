@@ -16,3 +16,69 @@ The use case suggest:
 
 
 I know that validaton is not yet included in the use case but this is system not user action.
+
+I still have the same Navigation Bar as 
+
+<img src="images/navbar.jpg" alt="navigation bar" />
+
+The navigation bar has drawer in the left corner, since there are many use case happening in the book page the drawer is the perfect place to put the functionalities.
+
+## Example for Nav Bar Drawer
+
+If you have a file structure like `/pages/user/[userId].js`, it means that you have a dynamic route parameter `userId` in the URL. In this case, when the user clicks on "Inbox" in the drawer and you want to change the component rendered to `<Inbox />` and update the URL to `/user/{userId}/inbox`, you can use the following approach:
+
+1. Create a new file `inbox.js` inside the `/pages/user` directory. This file will contain the `<Inbox />` component code.
+2. In the `inbox.js` file, you can access the `userId` from the dynamic route using `useRouter` hook provided by Next.js.
+3. Update the `onClick` event handler for the "Inbox" item in the drawer to navigate to the desired URL using `router.push`:
+
+If you want to navigate to the `/user/{userId}/inbox` page from the `/user/[userId].js` page and include the navigation bar on the `inbox.js` page, you can follow these steps:
+
+1. Create the `inbox.js` page component in the `/pages/user` directory. This component should include the navigation bar and the inbox content.
+
+```jsx
+import NavigationBar from '../../components/NavigationBar';
+import Inbox from '../../components/Inbox';
+
+export default function InboxPage() {
+  return (
+    <>
+      <NavigationBar />
+      <Inbox />
+    </>
+  );
+}
+```
+
+2. In the `[userId].js` page component, use `router.push` to navigate to the `/user/{userId}/inbox` route.
+
+```jsx
+import { useRouter } from 'next/router';
+
+export default function UserPage() {
+  const router = useRouter();
+  const { userId } = router.query;
+
+  const handleInboxClick = () => {
+    router.push(`/user/${userId}/inbox`);
+  };
+
+  return (
+    <>
+      <NavigationBar />
+      <h1>User Page</h1>
+      <button onClick={handleInboxClick}>Go to Inbox</button>
+    </>
+  );
+}
+```
+
+When the button is clicked, it will trigger the `handleInboxClick` function, which uses `router.push` to navigate to the `/user/{userId}/inbox` route. The `inbox.js` page component will be rendered with the navigation bar included.
+
+Make sure to adjust the file paths and component names based on your project structure and component naming conventions.
+
+### Warning about router.push(URL) in Next.js
+Yes, that's correct. In Next.js, the `router.push` function takes a URL as an argument that is relative to the `pages` directory. The URL should be specified without the `/pages` prefix.
+
+For example, if you have a page component located at `/pages/user/inbox.js`, you can navigate to it using `router.push('/user/inbox')`.
+
+This relative URL approach allows Next.js to handle client-side routing and render the appropriate page component based on the URL. It abstracts away the actual file system structure and provides a clean way to define routes and navigate between pages in your application.
