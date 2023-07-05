@@ -43,10 +43,10 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app); 
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app); 
 
 ```
 
@@ -118,10 +118,10 @@ if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
     connectStorageEmulator(storage, "127.0.0.1", 9199);
 } else {
     // Initialize Firebase
-    export const app = initializeApp(firebaseConfig);
-    export const auth = getAuth(app);
-    export const db = getFirestore(app);
-    export const storage = getStorage(app);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
 }
  
 ```
