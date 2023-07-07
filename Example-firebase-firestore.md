@@ -254,3 +254,44 @@ export function deleteReceipt(id) {
 The `deleteReceipt` function deletes a receipt from Firestore based on its ID (`id`). It uses the `deleteDoc` function to remove the document from the Firestore collection.
 
 This documentation provides a detailed explanation of each function, its parameters, and what it does. It should help developers understand the purpose and usage of each function in the `firebase/firestore.js` file.
+
+### addDoc
+This is the new method on adding data (document) to Firestore database.
+
+To add a document using the new `addDoc` method with multiple levels of nested collections and a custom document ID, you can use the following code:
+
+```javascript
+import { collection, doc, addDoc } from 'firebase/firestore';
+import { db } from './firebase';
+
+const USERS_COLLECTION = 'users';
+const REVIEWS_COLLECTION = 'reviews';
+const REPLIES_COLLECTION = 'replies';
+
+// Adding a document with a custom document ID in nested collections
+const userId = 'user1';
+const reviewId = 'review2';
+const replyId = 'reply3';
+
+const data = {
+  replyEmail: 'example@example.com',
+  replyContent: 'This is the reply content',
+  replyDate: new Date(),
+};
+
+const userDocRef = doc(collection(db, USERS_COLLECTION), userId);
+const reviewDocRef = doc(collection(userDocRef, REVIEWS_COLLECTION), reviewId);
+const replyDocRef = doc(collection(reviewDocRef, REPLIES_COLLECTION), replyId);
+
+addDoc(replyDocRef, data)
+  .then(() => {
+    console.log('Document added successfully');
+  })
+  .catch((error) => {
+    console.error('Error adding document:', error);
+  });
+```
+
+In the code above, we first create a document reference for the `users/user1` document using `doc(collection(db, USERS_COLLECTION), userId)`. Then, we create a document reference for the nested `reviews/review2` document using `doc(collection(userDocRef, REVIEWS_COLLECTION), reviewId)`. Finally, we create a document reference for the nested `replies/reply3` document using `doc(collection(reviewDocRef, REPLIES_COLLECTION), replyId)`.
+
+By passing the `replyDocRef` and the `data` object to the `addDoc` function, you can add the document with the specified custom document ID and the provided data.
