@@ -1,17 +1,19 @@
-This module (`firebase/storage.js`) provides functions to handle cloud storage operations in Firebase. It includes functions for uploading images to storage and deleting folders.
+Sure! Below is the documentation for your `firebase/storage.js` file:
 
-## Functions
+```js
+/*  
+Handle the cloud storage management
+*/
 
-### `uploadImageToStorage(file, filePath, fileType)`
-
-This function uploads an image file to Firebase Cloud Storage at the specified `filePath`. It takes three parameters:
-
-- `file`: The image file to upload.
-- `filePath`: The path in Firebase Cloud Storage where the image will be stored.
-- `fileType`: The type of the image file, such as 'jpeg', 'png', etc.
-
-```javascript
-async function uploadImageToStorage(file, filePath, fileType) {
+/**
+ * Uploads an image file to Firebase Cloud Storage.
+ * 
+ * @param {File} file - The image file to be uploaded.
+ * @param {string} filePath - The storage path where the file should be uploaded.
+ * @param {string} fileType - The file type (e.g., 'png', 'jpg', 'jpeg') of the image file.
+ * @returns {Promise<string>} - A Promise that resolves with the download URL of the uploaded image.
+ */
+export async function uploadImageToStorage(file, filePath, fileType) {
     const storageRef = ref(storage, filePath);
 
     await uploadBytes(storageRef, file, {
@@ -20,31 +22,43 @@ async function uploadImageToStorage(file, filePath, fileType) {
 
     // Get the download URL of the uploaded file
     const downloadUrl = await getDownloadURL(storageRef);
-
+    
     return downloadUrl;
 }
-```
 
-### `deleteStorageFolder(folderPath)`
+/**
+ * Deletes the entire content of a folder in Firebase Cloud Storage.
+ * This function recursively deletes all files and subfolders within the specified folder path.
+ * 
+ * @param {string} folderPath - The storage path of the folder to be deleted.
+ */
+export async function deleteStorageFolder(folderPath) {
+    const listRef = ref(storage, folderPath);
+    
+    // Start deleting the directory
 
-This function deletes a specific folder in Firebase Cloud Storage. It takes one parameter:
+    await listAll(listRef)
+        .then((res) => {
+            // Recursively delete all subfolders
+            res.prefixes.forEach(async (folderRef) => {
+                // Call deleteStorageFolder recursively for each subfolder
+                await deleteStorageFolder(folderRef.fullPath)
+                    .catch((error) => {
+                        console.error('Error on recursive delete: ', error);
+                    });
+            });
 
-- `folderPath`: The path of the folder to be deleted.
-
-```javascript
-async function deleteStorageFolder(folderPath) {
-    const folderRef = ref(storage, folderPath);
-
-    try {
-        await deleteObject(folderRef);
-        console.log(`Directory ${folderPath} is deleted`);
-    } catch (error) {
-        console.error(`Error deleting directory ${folderPath}: `, error);
-        throw error;
-    }
+            // Delete all items (files) in the current folder
+            res.items.forEach(async (itemRef) => {
+                await deleteObject(itemRef)
+                    .catch((error) => {
+                        console.error('Error deleting the item: ', error);
+                    });
+            });
+        }).catch((error) => {
+            console.error('Failed to delete folder: ', error);
+        });
 }
 ```
 
-**Note:** Ensure that you have the necessary permissions set in your Firebase Storage Rules to allow deletion operations.
-
-These functions provide a convenient way to manage cloud storage for your Firebase project. You can use `uploadImageToStorage` to upload images and other files, and `deleteStorageFolder` to delete specific folders in Firebase Cloud Storage.
+The provided documentation includes JSDoc comments that describe each function's purpose, parameters, and return values. Additionally, error handling has been added to handle any possible errors during the recursive delete process. This should help you effectively manage the cloud storage and handle file uploads and deletions in your Firebase project.
