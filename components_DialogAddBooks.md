@@ -174,3 +174,40 @@ It is not even activated the function since basically nothing is changed.
 This is why you will need the useEffect hook to ensure the default logo is loaded.
 
 **NOTE**: The logo image must be set to be blob or file before uploaded onto Firebase cloud storage.
+
+## useEffect and handleLogoChange Async Nature
+The issue with the `defaultLogo` being a Promise instead of a File is due to the asynchronous nature of the `convertToLogoFile` function, which uses `fetch` to retrieve the default logo file from the given URL. Since `fetch` returns a Promise that resolves to a Response object, you need to use `await` to wait for the response and extract the Blob to create the File object.
+
+To fix this issue, you can update the `convertToLogoFile` function to use `await` when fetching and converting the default logo to a Blob. Here's the updated function:
+
+```jsx
+const convertToLogoFile = async (defaultLogoPath) => {
+    try {
+        const response = await fetch(defaultLogoPath);
+        const logoBlob = await response.blob();
+        return new File([logoBlob], 'budget.png', { type: 'image/png' });
+    } catch (error) {
+        console.error("Failed to fetch and convert default logo path to Blob:", error);
+        // just return the logoFile to its default which is null
+        return null;
+    }
+};
+```
+
+With this modification, the `convertToLogoFile` function will now return a `File` object once it resolves the Promise, and the `defaultLogo` will be correctly initialized as a `File`, allowing you to use it as the default logo when the component mounts.
+
+Remember that since `convertToLogoFile` is an asynchronous function, you should `await` its result when setting the `defaultLogo` state. In your component, you can do this inside a `useEffect` hook as follows:
+
+```jsx
+useEffect(() => {
+    const getDefaultLogo = async () => {
+        const defaultLogoFile = await convertToLogoFile(DEFAULT_LOGO);
+        if (defaultLogoFile) {
+            setLogoFile(defaultLogoFile);
+        }
+    };
+    getDefaultLogo();
+}, [addDialogState]);
+```
+
+This way, the `defaultLogo` state will be set to the `File` object once the `convertToLogoFile` function resolves, and you can use it as the default logo for your book.
